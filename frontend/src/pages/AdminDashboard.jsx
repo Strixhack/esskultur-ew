@@ -7,6 +7,7 @@ import AdminChats from "@/pages/AdminChats";
 import AdminOrders from "@/pages/AdminOrders";
 import AdminCatalog from "@/pages/AdminCatalog";
 import AdminStats from "@/pages/AdminStats";
+import AdminThemeSwitcher from "@/components/AdminThemeSwitcher";
 import QuoteDetail from "@/pages/QuoteDetail";
 import { API, useAuth } from "@/context/AuthContext";
 
@@ -157,6 +158,10 @@ const AdminDashboard = () => {
       </div>
 
       <AdminStats />
+
+      <div className="mt-8">
+        <AdminThemeSwitcher />
+      </div>
 
       <div className="mt-8 flex gap-2">
         <button

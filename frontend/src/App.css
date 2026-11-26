@@ -2,3 +2,87 @@
     min-height: 100vh;
     background: #0e0e10;
 }
+
+/* ─── Festival Particle Layer ─────────────────────────────── */
+#festival-layer {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.festival-particle {
+  position: absolute;
+  top: -60px;
+  font-size: 1.4rem;
+  opacity: 0;
+  animation: festivalFall linear infinite;
+  user-select: none;
+}
+
+@keyframes festivalFall {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ─── Christmas ─────────────────────────────────────────────── */
+[data-festival="christmas"] .festival-accent,
+[data-festival="christmas"] .text-chili { color: #c0392b !important; }
+[data-festival="christmas"] .bg-chili   { background-color: #c0392b !important; }
+[data-festival="christmas"] #festival-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(192,57,43,0.08) 0%, transparent 70%);
+}
+
+/* ─── New Year ───────────────────────────────────────────────── */
+[data-festival="newyear"] .festival-accent,
+[data-festival="newyear"] .text-chili { color: #f0c040 !important; }
+[data-festival="newyear"] .bg-chili   { background-color: #c8a000 !important; }
+[data-festival="newyear"] #festival-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(240,192,64,0.07) 0%, transparent 70%);
+}
+
+/* ─── Easter ────────────────────────────────────────────────── */
+[data-festival="easter"] .festival-accent,
+[data-festival="easter"] .text-chili { color: #6dbf4e !important; }
+[data-festival="easter"] .bg-chili   { background-color: #4a9e32 !important; }
+[data-festival="easter"] #festival-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(109,191,78,0.07) 0%, transparent 70%);
+}
+
+/* ─── Halloween ──────────────────────────────────────────────── */
+[data-festival="halloween"] .festival-accent,
+[data-festival="halloween"] .text-chili { color: #e07010 !important; }
+[data-festival="halloween"] .bg-chili   { background-color: #b85c08 !important; }
+[data-festival="halloween"] #festival-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(224,112,16,0.09) 0%, transparent 70%);
+}
+
+/* ─── Oktoberfest ────────────────────────────────────────────── */
+[data-festival="oktoberfest"] .festival-accent,
+[data-festival="oktoberfest"] .text-chili { color: #3a7bde !important; }
+[data-festival="oktoberfest"] .bg-chili   { background-color: #2960be !important; }
+[data-festival="oktoberfest"] #festival-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(58,123,222,0.04) 0px,
+    rgba(58,123,222,0.04) 20px,
+    transparent 20px,
+    transparent 40px
+  );
+}

@@ -3,6 +3,9 @@ import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import Intro from "@/components/Intro";
 import Services from "@/components/Services";
+import Guarantees from "@/components/Guarantees";
+import FounderTrust from "@/components/FounderTrust";
+import PriceCalc from "@/components/PriceCalc";
 import Footer from "@/components/Footer";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
@@ -22,6 +25,9 @@ const HomePage = () => {
         <Marquee />
         <Intro />
         <Services />
+        <FounderTrust />
+        <PriceCalc />
+        <Guarantees />
         <section data-testid="christmas-promo" className="border-y border-white/10 px-4 py-16 sm:px-8 sm:py-20 lg:px-16">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-chili">{t.promo.tag}</p>

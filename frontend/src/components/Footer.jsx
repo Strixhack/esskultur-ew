@@ -46,6 +46,9 @@ const Footer = () => {
           <Link data-testid="footer-datenschutz" to="/datenschutz" className="text-base text-zinc-400 transition-colors hover:text-white">
             {t.footer.datenschutz}
           </Link>
+          <Link data-testid="footer-agb" to="/agb" className="text-base text-zinc-400 transition-colors hover:text-white">
+            AGB
+          </Link>
           <Link data-testid="footer-admin" to="/admin" className="text-sm text-zinc-600 transition-colors hover:text-white">
             Admin
           </Link>

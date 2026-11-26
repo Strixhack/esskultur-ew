@@ -60,6 +60,7 @@ const QuoteModal = () => {
   const [data, setData] = useState(initialData);
   const [status, setStatus] = useState("idle");
   const [touched, setTouched] = useState(false);
+  const [dsgvoAccepted, setDsgvoAccepted] = useState(false);
 
   useEffect(() => {
     if (quoteOpen) {
@@ -86,7 +87,7 @@ const QuoteModal = () => {
   const canProceed = () => {
     if (step === 0) return !!data.service;
     if (step === 1) return !!data.event_type;
-    if (step === 5) return data.name.trim().length > 1 && EMAIL_RE.test(data.email);
+    if (step === 5) return data.name.trim().length > 1 && EMAIL_RE.test(data.email) && dsgvoAccepted;
     return true;
   };
 
@@ -129,17 +130,22 @@ const QuoteModal = () => {
   };
 
   const stepsContent = [
-    <div key={0} className="grid grid-cols-2 gap-3">
-      {Object.entries(t.quote.services).map(([key, label]) => (
-        <Option
-          key={key}
-          testid={`quote-option-service-${key}`}
-          selected={data.service === key}
-          onClick={() => set("service", key)}
-        >
-          {label}
-        </Option>
-      ))}
+    <div key={0} className="space-y-4">
+      <div className="grid grid-cols-2 gap-3">
+        {Object.entries(t.quote.services).map(([key, label]) => (
+          <Option
+            key={key}
+            testid={`quote-option-service-${key}`}
+            selected={data.service === key}
+            onClick={() => set("service", key)}
+          >
+            {label}
+          </Option>
+        ))}
+      </div>
+      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-600">
+        Wir catern Firmen- und Eventformate — keine Privatfeiern oder Hochzeiten.
+      </p>
     </div>,
     <div key={1} className="grid grid-cols-2 gap-3 sm:grid-cols-3">
       {Object.entries(t.quote.eventTypes).map(([key, label]) => (
@@ -202,6 +208,21 @@ const QuoteModal = () => {
       <Field label={t.quote.fields.company} testid="quote-field-company" type="text" value={data.company} onChange={(e) => set("company", e.target.value)} />
       <Field label={t.quote.fields.email} testid="quote-field-email" type="email" value={data.email} onChange={(e) => set("email", e.target.value)} />
       <Field label={t.quote.fields.phone} testid="quote-field-phone" type="tel" value={data.phone} onChange={(e) => set("phone", e.target.value)} />
+      <label className="flex cursor-pointer items-start gap-3 sm:col-span-2" data-testid="quote-dsgvo">
+        <input
+          type="checkbox"
+          checked={dsgvoAccepted}
+          onChange={(e) => setDsgvoAccepted(e.target.checked)}
+          className="mt-0.5 h-4 w-4 shrink-0 accent-chili"
+        />
+        <span className="text-xs leading-relaxed text-zinc-500">
+          Ich habe die{" "}
+          <a href="/datenschutz" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+            Datenschutzerklärung
+          </a>{" "}
+          gelesen und stimme der Verarbeitung meiner Daten zur Angebotserstellung zu. *
+        </span>
+      </label>
     </div>,
     <div key={6}>
       <label className="block">

@@ -803,6 +803,31 @@ async def stripe_webhook(request: Request):
     return {"status": "ok"}
 
 
+ALLOWED_THEMES = {"none", "christmas", "newyear", "easter", "halloween", "oktoberfest"}
+
+
+@api_router.get("/settings")
+async def get_settings():
+    doc = await db.settings.find_one({"_id": "global"})
+    return {"festival_theme": (doc or {}).get("festival_theme", "none")}
+
+
+class SettingsPatch(BaseModel):
+    festival_theme: Optional[str] = None
+
+
+@api_router.patch("/settings")
+async def patch_settings(payload: SettingsPatch, user: dict = Depends(get_current_user)):
+    if payload.festival_theme is not None and payload.festival_theme not in ALLOWED_THEMES:
+        raise HTTPException(status_code=422, detail="Invalid festival_theme")
+    update: dict = {}
+    if payload.festival_theme is not None:
+        update["festival_theme"] = payload.festival_theme
+    if update:
+        await db.settings.update_one({"_id": "global"}, {"$set": update}, upsert=True)
+    return {"ok": True}
+
+
 app.include_router(api_router)
 
 _cors_origins = _get_allowed_origins() or ["*"]

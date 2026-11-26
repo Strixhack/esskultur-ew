@@ -19,6 +19,9 @@ import OrderPage from "@/pages/OrderPage";
 import PaymentResultPage from "@/pages/PaymentResultPage";
 import QuoteModal from "@/components/QuoteModal";
 import ChatWidget from "@/components/ChatWidget";
+import CookieBanner from "@/components/CookieBanner";
+import ThemeLayer from "@/components/ThemeLayer";
+import { ThemeProvider } from "@/context/ThemeContext";
 
 const MobileQuoteFab = () => {
   const { t } = useLanguage();
@@ -56,6 +59,7 @@ function App() {
     <div className="App">
       <LanguageProvider>
         <QuoteProvider>
+          <ThemeProvider>
           <AuthProvider>
             <BrowserRouter>
               <Routes>
@@ -72,14 +76,18 @@ function App() {
                 <Route path="/bestellen/zahlung-abgebrochen" element={<PaymentResultPage kind="cancel" />} />
                 <Route path="/impressum" element={<LegalPage type="impressum" />} />
                 <Route path="/datenschutz" element={<LegalPage type="datenschutz" />} />
+                <Route path="/agb" element={<LegalPage type="agb" />} />
                 <Route path="/admin/login" element={<AdminLogin />} />
                 <Route path="/admin" element={<AdminDashboard />} />
               </Routes>
               <QuoteModal />
               <MobileQuoteFab />
               <ChatWidget />
+              <CookieBanner />
+              <ThemeLayer />
             </BrowserRouter>
           </AuthProvider>
+          </ThemeProvider>
         </QuoteProvider>
       </LanguageProvider>
     </div>
