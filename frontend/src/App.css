@@ -8,81 +8,87 @@
   pointer-events: none;
   position: fixed;
   inset: 0;
-  z-index: 999;
+  z-index: 9;
   overflow: hidden;
 }
 
-.festival-particle {
-  position: absolute;
-  top: -60px;
-  font-size: 1.4rem;
-  opacity: 0;
-  animation: festivalFall linear infinite;
-  user-select: none;
-}
-
-@keyframes festivalFall {
-  0%   { transform: translateY(0) rotate(0deg); opacity: 0.9; }
-  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+/* Realistic fall: sway left-right + rotate + fade in/out */
+@keyframes themeFall {
+  0%   { transform: translateY(0)      translateX(0)              rotate(var(--rot-start)); opacity: 0;   }
+  8%   { opacity: 0.9; }
+  40%  { transform: translateY(40vh)   translateX(var(--sway))    rotate(calc(var(--rot-start) + 60deg)); }
+  70%  { transform: translateY(75vh)   translateX(0)              rotate(var(--rot-end)); }
+  92%  { opacity: 0.7; }
+  100% { transform: translateY(108vh)  translateX(calc(var(--sway) * -0.5)) rotate(var(--rot-end)); opacity: 0; }
 }
 
 /* ─── Christmas ─────────────────────────────────────────────── */
-[data-festival="christmas"] .festival-accent,
 [data-festival="christmas"] .text-chili { color: #c0392b !important; }
 [data-festival="christmas"] .bg-chili   { background-color: #c0392b !important; }
-[data-festival="christmas"] #festival-layer::before {
+/* Subtle cool-tinted blue vignette from top */
+html[data-festival="christmas"]::before {
   content: "";
-  position: absolute;
+  pointer-events: none;
+  position: fixed;
   inset: 0;
-  background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(192,57,43,0.08) 0%, transparent 70%);
+  z-index: 8;
+  background:
+    radial-gradient(ellipse 100% 55% at 50% -5%, rgba(30,60,120,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 30% at 50% 100%, rgba(10,20,60,0.12) 0%, transparent 70%);
 }
 
 /* ─── New Year ───────────────────────────────────────────────── */
-[data-festival="newyear"] .festival-accent,
 [data-festival="newyear"] .text-chili { color: #f0c040 !important; }
 [data-festival="newyear"] .bg-chili   { background-color: #c8a000 !important; }
-[data-festival="newyear"] #festival-layer::before {
+html[data-festival="newyear"]::before {
   content: "";
-  position: absolute;
+  pointer-events: none;
+  position: fixed;
   inset: 0;
-  background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(240,192,64,0.07) 0%, transparent 70%);
+  z-index: 8;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255,200,50,0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(255,120,180,0.08) 0%, transparent 60%);
 }
 
 /* ─── Easter ────────────────────────────────────────────────── */
-[data-festival="easter"] .festival-accent,
-[data-festival="easter"] .text-chili { color: #6dbf4e !important; }
-[data-festival="easter"] .bg-chili   { background-color: #4a9e32 !important; }
-[data-festival="easter"] #festival-layer::before {
+[data-festival="easter"] .text-chili { color: #3aaa5c !important; }
+[data-festival="easter"] .bg-chili   { background-color: #2e8f4a !important; }
+html[data-festival="easter"]::before {
   content: "";
-  position: absolute;
+  pointer-events: none;
+  position: fixed;
   inset: 0;
-  background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(109,191,78,0.07) 0%, transparent 70%);
+  z-index: 8;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(100,210,120,0.10) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 30% at 20% 80%, rgba(255,180,220,0.07) 0%, transparent 60%);
 }
 
 /* ─── Halloween ──────────────────────────────────────────────── */
-[data-festival="halloween"] .festival-accent,
 [data-festival="halloween"] .text-chili { color: #e07010 !important; }
 [data-festival="halloween"] .bg-chili   { background-color: #b85c08 !important; }
-[data-festival="halloween"] #festival-layer::before {
+html[data-festival="halloween"]::before {
   content: "";
-  position: absolute;
+  pointer-events: none;
+  position: fixed;
   inset: 0;
-  background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(224,112,16,0.09) 0%, transparent 70%);
+  z-index: 8;
+  background:
+    radial-gradient(ellipse 100% 60% at 50% 0%, rgba(60,0,80,0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 30% at 50% 100%, rgba(80,20,0,0.15) 0%, transparent 60%);
 }
 
 /* ─── Oktoberfest ────────────────────────────────────────────── */
-[data-festival="oktoberfest"] .festival-accent,
-[data-festival="oktoberfest"] .text-chili { color: #3a7bde !important; }
-[data-festival="oktoberfest"] .bg-chili   { background-color: #2960be !important; }
-[data-festival="oktoberfest"] #festival-layer::before {
+[data-festival="oktoberfest"] .text-chili { color: #2960be !important; }
+[data-festival="oktoberfest"] .bg-chili   { background-color: #2254a8 !important; }
+html[data-festival="oktoberfest"]::before {
   content: "";
-  position: absolute;
+  pointer-events: none;
+  position: fixed;
   inset: 0;
-  background: repeating-linear-gradient(
-    135deg,
-    rgba(58,123,222,0.04) 0px,
-    rgba(58,123,222,0.04) 20px,
-    transparent 20px,
-    transparent 40px
-  );
+  z-index: 8;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(50,100,200,0.10) 0%, transparent 65%),
+    repeating-linear-gradient(135deg, rgba(58,123,222,0.025) 0px, rgba(58,123,222,0.025) 24px, transparent 24px, transparent 48px);
 }
