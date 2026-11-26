@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd frontend && yarn install --frozen-lockfile && yarn start"],
+      "port": 3000
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "project_name": "Esskultur EW Redesign",
+  "brand_identity": {
+    "tagline": {
+      "de": "WE FEED BERLIN. Catering, Food Trucks, Pop-Ups & Events.",
+      "en": "WE FEED BERLIN. Catering, Food Trucks, Pop-Ups & Events."
+    },
+    "core_philosophy": {
+      "de": "GUTES ESSEN IST ERST DER ANFANG. Unverfälschter Geschmack, Berliner Straßenkultur und kompromisslose Event-Performance.",
+      "en": "GOOD FOOD IS ONLY THE BEGINNING. Raw flavor, Berlin street culture, and uncompromising event execution."
+    },
+    "accent_color_decision": {
+      "selected_accent": "#FF3B21",
+      "name": "Berlin Chili Red",
+      "rationale": "High-impact, electric, appetizing food-driven accent color. Evokes raw Berlin night culture, spicy street food, and bold culinary confidence without corporate dilution."
+    },
+    "logo_construction_spec": {
+      "concept": "Minimalist typographic power wordmark with integrated geometric culture mark",
+      "wordmark": "ESSKULTUR",
+      "submark": "EW",
+      "svg_spec": "<svg viewBox='0 0 280 40' fill='none' xmlns='http://www.w3.org/2000/svg'><text x='0' y='30' font-family='Syne, sans-serif' font-weight='800' font-size='28' letter-spacing='-0.03em' fill='currentColor'>ESSKULTUR</text><rect x='190' y='8' width='42' height='24' rx='12' fill='#FF3B21'/><text x='211' y='25' font-family='JetBrains Mono, monospace' font-weight='700' font-size='13' fill='#FFFFFF' text-anchor='middle'>EW</text></svg>",
+      "css_classes": "font-extrabold tracking-tighter uppercase font-display",
+      "truck_merch_avatar_usage": "Black square badge with centered bold 'EW' in #FF3B21 inside a 1px white pill container."
+    }
+  },
+  "color_palette": {
+    "mode": "dark_primary_with_light_sections",
+    "background_dark": "#0E0E10",
+    "background_dark_card": "#18181B",
+    "background_light": "#F8F6F0",
+    "background_light_card": "#FFFFFF",
+    "accent_primary": "#FF3B21",
+    "accent_hover": "#E02E16",
+    "accent_glow": "rgba(255, 59, 33, 0.25)",
+    "accent_secondary": "#FF9900",
+    "text_dark_primary": "#F4F4F5",
+    "text_dark_secondary": "#A1A1AA",
+    "text_light_primary": "#0E0E10",
+    "text_light_secondary": "#52525B",
+    "border_dark": "rgba(255, 255, 255, 0.12)",
+    "border_light": "rgba(0, 0, 0, 0.12)",
+    "tinted_grey": "#131316"
+  },
+  "typography": {
+    "font_family_display": "'Syne', sans-serif",
+    "font_family_body": "'Plus Jakarta Sans', sans-serif",
+    "font_family_mono": "'JetBrains Mono', monospace",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap",
+    "hierarchy": {
+      "h1_hero": "text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tighter uppercase leading-[0.95]",
+      "h2_section": "text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase leading-[1.0]",
+      "h3_subsection": "text-2xl sm:text-3xl font-bold tracking-tight uppercase",
+      "h4_card": "text-lg sm:text-xl font-bold tracking-tight",
+      "body_lg": "text-lg sm:text-xl font-normal leading-relaxed",
+      "body_base": "text-base font-normal leading-relaxed text-zinc-400",
+      "mono_label": "font-mono text-xs uppercase tracking-[0.2em] text-[#FF3B21]"
+    }
+  },
+  "layout_and_spacing": {
+    "container_padding": "px-4 sm:px-8 lg:px-16",
+    "section_vertical_spacing": "py-20 sm:py-32",
+    "bento_grid_gap": "gap-6 sm:gap-8",
+    "border_radius": "rounded-none md:rounded-xl",
+    "glassmorphism_class": "backdrop-blur-xl bg-[#0E0E10]/80 border border-white/10"
+  },
+  "navigation_spec": {
+    "sticky": true,
+    "compact_on_scroll": true,
+    "z_index": "z-50",
+    "desktop_items": [
+      { "id": "catering", "label_de": "Catering", "label_en": "Catering", "href": "#catering" },
+      { "id": "food-trucks", "label_de": "Food Trucks", "label_en": "Food Trucks", "href": "#food-trucks" },
+      { "id": "pop-ups", "label_de": "Pop-Ups", "label_en": "Pop-Ups", "href": "#pop-ups" },
+      { "id": "events", "label_de": "Events", "label_en": "Events", "href": "#events" },
+      { "id": "about", "label_de": "Über Uns", "label_en": "About", "href": "#about" },
+      { "id": "contact", "label_de": "Kontakt", "label_en": "Contact", "href": "#contact" }
+    ],
+    "switcher": "DE | EN",
+    "cta": {
+      "de": "ANGEBOT ANFRAGEN",
+      "en": "GET A QUOTE",
+      "data_testid": "nav-quote-cta"
+    }
+  },
+  "homepage_sections": [
+    {
+      "section_number": 1,
+      "id": "hero",
+      "title": "HERO SECTION",
+      "headline_de": "WE FEED BERLIN.",
+      "headline_en": "WE FEED BERLIN.",
+      "subheadline_de": "Catering. Food Trucks. Pop-Ups. Events.",
+      "subheadline_en": "Catering. Food Trucks. Pop-Ups. Events.",
+      "ctas": [
+        { "text_de": "EVENT PLANEN", "text_en": "PLAN YOUR EVENT", "data_testid": "hero-plan-cta", "primary": true },
+        { "text_de": "SPEISEN ENTDECKEN", "text_en": "DISCOVER OUR FOOD", "data_testid": "hero-food-cta", "primary": false }
+      ],
+      "layout_blueprint": "Full-screen dark viewport (100vh) with dramatic atmospheric food image background (opacity 0.4 with gradient overlay), masked line-by-line text reveal, pulsing scroll indicator down arrow.",
+      "image_url": "https://images.unsplash.com/photo-1771419042860-bafb61eecc2d?crop=entropy&cs=srgb&fm=jpg&q=85"
+    },
+    {
+      "section_number": 2,
+      "id": "intro",
+      "title": "INTRODUCTION",
+      "headline_de": "GUTES ESSEN IST ERST DER ANFANG.",
+      "headline_en": "GOOD FOOD IS ONLY THE BEGINNING.",
+      "body_de": "Esskultur EW verbindet das raue Lebensgefühl Berlins mit exzellentem Catering und mobilen Food-Konzerten. Wir kreieren kulinarische Momente, die im Gedächtnis bleiben.",
+      "body_en": "Esskultur EW fuses Berlin's raw energy with high-end catering and mobile food concepts. We craft culinary experiences that leave a lasting mark.",
+      "layout_blueprint": "Editorial 2-column asymmetric layout: Left column features huge display statement with red accent highlight; right column holds high-contrast cropped imagery with subtle noise texture.",
+      "image_url": "https://images.unsplash.com/photo-1771335388465-549948a1aec1?crop=entropy&cs=srgb&fm=jpg&q=85"
+    },
+    {
+      "section_number": 3,
+      "id": "what-we-do",
+      "title": "WHAT WE DO",
+      "headline_de": "UNSERE FORMATIIONEN",
+      "headline_en": "WHAT WE DO",
+      "items": [
+        { "key": "catering", "title_de": "CATERING", "title_en": "CATERING", "desc_de": "Fingerfood, Buffets & Live-Cooking für 20 bis 2.000 Gäste.", "desc_en": "Finger food, buffets & live cooking for 20 to 2,000 guests.", "image": "https://images.unsplash.com/photo-1771419042860-bafb61eecc2d?crop=entropy&cs=srgb&fm=jpg&q=85" },
+        { "key": "food_trucks", "title_de": "FOOD TRUCKS", "title_en": "FOOD TRUCKS", "desc_de": "Mobile Einheiten mit frisch zubereiteten Berlin Street-Food Highlights.", "desc_en": "Mobile units serving freshly cooked Berlin street-food highlights.", "image": "https://images.unsplash.com/photo-1678305352234-ed0e4dd8756f?crop=entropy&cs=srgb&fm=jpg&q=85" },
+        { "key": "pop_ups", "title_de": "POP-UPS", "title_en": "POP-UPS", "desc_de": "Zeitlich begrenzte Kulinarik-Konzepte an spektakulären Orten.", "desc_en": "Limited-time culinary concepts in extraordinary locations.", "image": "https://images.unsplash.com/photo-1672767775752-b457456f8980?crop=entropy&cs=srgb&fm=jpg&q=85" },
+        { "key": "events", "title_de": "EVENTS", "title_en": "EVENTS", "desc_de": "Ganzheitliche gastronomische Betreuung für Festivals & Corporate Brandings.", "desc_en": "Full-service gastronomic execution for festivals & corporate activations.", "image": "https://images.unsplash.com/photo-1658503330396-1c294b351bbf?crop=entropy&cs=srgb&fm=jpg&q=85" }
+      ],
+      "layout_blueprint": "4 large interactive accordion-style rows with horizontal full-bleed hover image reveals, sharp arrow micro-animations, and instant detail previews."
+    },
+    {
+      "section_number": 4,
+      "id": "food-showcase",
+      "title": "FOOD SHOWCASE",
+      "headline_de": "KULINARISCHER KATALOG",
+      "headline_en": "FOOD SHOWCASE",
+      "items": [
+        { "name": "Berlin Smash Burger", "category": "Street Food", "ingredients": "Dry-aged Beef, Truffel-Mayonnaise, Pickled Red Onions, Brioche", "dietary": ["Halal Option"], "image": "https://images.unsplash.com/photo-1610440042657-612c34d95e9f?crop=entropy&cs=srgb&fm=jpg&q=85" },
+        { "name": "Artisan Masa Tacos", "category": "Pop-Up Special", "ingredients": "Slow-cooked Birria, Avocado Mousse, Fresh Cilantro, Lime", "dietary": ["Gluten-Free"], "image": "https://images.unsplash.com/photo-1512838243191-e81e8f66f1fd?crop=entropy&cs=srgb&fm=jpg&q=85" },
+        { "name": "Gourmet Loaded Fries", "category": "Food Truck", "ingredients": "Hand-cut Fries, Smoked Chili Dip, Crispy Shallots, Herbs", "dietary": ["Vegan"], "image": "https://images.unsplash.com/photo-1596649299486-4cdea56fd59d?crop=entropy&cs=srgb&fm=jpg&q=85" },
+        { "name": "Truffle & Green Taco", "category": "Catering Premium", "ingredients": "Wild Mushrooms, Truffle Emulsion, Microgreens, Corn Tortilla", "dietary": ["Vegetarian"], "image": "https://images.unsplash.com/photo-1615818449536-f26c1e1fe0f0?crop=entropy&cs=srgb&fm=jpg&q=85" }
+      ],
+      "layout_blueprint": "Immersive horizontal scrolling showcase container bound to scroll position. Hover reveals glassmorphism card with ingredient list, allergen/dietary tags, and high-impact full view modal."
+    },
+    {
+      "section_number": 5,
+      "id": "catering-details",
+      "title": "CATERING",
+      "headline_de": "DEIN EVENT. UNSER ESSEN.",
+      "headline_en": "YOUR EVENT. OUR FOOD.",
+      "event_types": ["Corporate Events", "Private Parties", "Weddings", "Festivals", "Conferences", "Product Launches"],
+      "layout_blueprint": "Asymmetric Bento grid displaying event categories with subtle hover scales and a prominent 'REQUEST A QUOTE' trigger card."
+    },
+    {
+      "section_number": 6,
+      "id": "corporate-section",
+      "title": "CORPORATE",
+      "headline_de": "GEMACHT FÜR GROSSE MOMENTE.",
+      "headline_en": "MADE FOR BIG MOMENTS.",
+      "body_de": "Verlässliche Logistik, höchste Speisenqualität und souveräner Service für Firmenfeiern, Kongresse und Markenauftritte.",
+      "body_en": "Reliable logistics, top-tier culinary standards, and flawless service for corporate events, conferences, and brand launches.",
+      "layout_blueprint": "Structured dark editorial grid with high contrast metric badges (e.g. 'Up to 2,000 Guests', '100% On-Time Guarantee', 'Custom Branding Options') and quick quotation button."
+    },
+    {
+      "section_number": 7,
+      "id": "food-trucks-showcase",
+      "title": "FOOD TRUCK FLEET",
+      "headline_de": "FLOTTE IN ACTION",
+      "headline_en": "TRUCK FLEET IN ACTION",
+      "layout_blueprint": "Interactive horizontal truck selector cards displaying truck concept, setup requirement, output capacity per hour, and direct booking CTA."
+    },
+    {
+      "section_number": 8,
+      "id": "pop-ups-section",
+      "title": "POP-UPS",
+      "headline_de": "HEUTE HIER. MORGEN WEG.",
+      "headline_en": "HERE TODAY. GONE TOMORROW.",
+      "layout_blueprint": "Chronological photo timeline showing past and upcoming Berlin pop-up culinary locations with dates, coordinates, and RSVP buttons."
+    },
+    {
+      "section_number": 9,
+      "id": "experience-grid",
+      "title": "THE EXPERIENCE",
+      "headline_de": "ATMOSPHÄRE & ENERGIE",
+      "headline_en": "ATMOSPHERE & ENERGY",
+      "layout_blueprint": "Dynamic masonry gallery grid featuring crowd vibes, chefs in action, night scenes, and close-ups."
+    },
+    {
+      "section_number": 10,
+      "id": "social-community",
+      "title": "SOCIAL COMMUNITY",
+      "headline_de": "BERLIN, WIR KOCHEN.",
+      "headline_en": "BERLIN, WE'RE COOKING.",
+      "layout_blueprint": "TikTok/Instagram style variable aspect ratio grid with live-style overlays, sound-on indicator visual cues, and @esskulturew social CTA link."
+    },
+    {
+      "section_number": 11,
+      "id": "trust-business",
+      "title": "TRUST & STATS",
+      "headline_de": "VERTRAUT VON BERLINS BESTEN",
+      "headline_en": "TRUSTED BY BERLIN'S BEST",
+      "layout_blueprint": "Minimalist monochrome sponsor/partner logo showcase marquee and verified real event stats."
+    },
+    {
+      "section_number": 12,
+      "id": "quotation-system",
+      "title": "7-STEP QUOTATION SYSTEM",
+      "headline_de": "JETZT UNVERBINDLICH ANFRAGEN",
+      "headline_en": "REQUEST YOUR QUOTE NOW",
+      "steps": [
+        { "step": 1, "name_de": "Leistung", "name_en": "Service", "options": ["Catering", "Food Truck", "Pop-Up", "Event"] },
+        { "step": 2, "name_de": "Event-Art", "name_en": "Event Type", "options": ["Corporate", "Private", "Wedding", "Festival", "Party", "Other"] },
+        { "step": 3, "name_de": "Details", "name_en": "Details", "fields": ["Date", "Start/End Time", "Location", "Guest Count"] },
+        { "step": 4, "name_de": "Kulinarik", "name_en": "Food Specs", "fields": ["Cuisine Preference", "Vegetarian/Vegan Ratio", "Allergies/Dietary"] },
+        { "step": 5, "name_de": "Budget", "name_en": "Budget Range", "options": ["< €1,500", "€1,500 - €3,000", "€3,000 - €7,000", "€7,000+"] },
+        { "step": 6, "name_de": "Kontakt", "name_en": "Contact Info", "fields": ["Name", "Company", "Email", "Phone"] },
+        { "step": 7, "name_de": "Anmerkungen", "name_en": "Additional Info", "fields": ["Free text note"] }
+      ],
+      "layout_blueprint": "Full-page or modal overlay multi-step interactive form with animated step progress bar, real-time validation, state persistence, and instant MongoDB submission POST call."
+    }
+  ],
+  "pages": {
+    "about": {
+      "headline_de": "WER WIR SIND. WIE WIR KOCHEN.",
+      "headline_en": "WHO WE ARE. HOW WE COOK.",
+      "blueprint": "Concise human story of Esskultur EW in Berlin, cooking philosophy, high-contrast team portraits, and behind-the-scenes event prep imagery."
+    },
+    "contact": {
+      "headline_de": "NIMM KONTAKT AUF",
+      "headline_en": "GET IN TOUCH",
+      "blueprint": "Clean 2-column contact interface: Direct phone, email, Berlin HQ address, map placeholder, and quick quote trigger."
+    },
+    "legal": {
+      "impressum_de": "Impressum gemäß § 5 TMG. Esskultur EW GmbH, Berlin. Platzhalter für Steuernummer und Handelsregister.",
+      "datenschutz_de": "Datenschutzerklärung DSGVO-konform. Speicherung der Anfragedaten ausschließlich zur Angebotserstellung."
+    }
+  },
+  "motion_and_animations": {
+    "smooth_scroll": "Lenis smooth scroll or React scroll hook recommended for effortless momentum",
+    "text_reveal": "Framer Motion line-by-line slide up from y: 40 with staggerChildren: 0.08",
+    "hover_states": "Micro-transform scale-102 with duration-200 and border glow transition",
+    "horizontal_scroll": "Framer Motion useScroll transform mapping container X-axis based on scroll percentage"
+  },
+  "accessibility_and_testing": {
+    "data_testid_rule": "ALL interactive components, buttons, inputs, menu triggers, language switchers, and quote steps MUST have explicit data-testid attributes.",
+    "examples": [
+      "data-testid='nav-logo'",
+      "data-testid='lang-switch-de'",
+      "data-testid='lang-switch-en'",
+      "data-testid='hero-plan-cta'",
+      "data-testid='quote-step-1-catering'",
+      "data-testid='quote-submit-btn'",
+      "data-testid='food-item-burger'"
+    ],
+    "contrast_requirement": "Text on dark (#0E0E10) must be minimum #E4E4E7 (13.5:1 ratio); text on primary accent (#FF3B21) must be pure white (#FFFFFF)."
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow React JS code patterns with standard JSX files (.js / .jsx).",
+    "Implement language state hook (de/en) with default language set to German with English switcher in top navigation.",
+    "Build the 7-step quote form with client-side state machine and API endpoint POST /api/quote.",
+    "Utilize lucide-react icons for UI controls and JetBrains Mono for micro labels.",
+    "Ensure all interactive elements include data-testid for end-to-end test stability."
+  ]
+}
