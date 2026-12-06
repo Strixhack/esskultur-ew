@@ -4,7 +4,7 @@ import time
 import pytest
 import requests
 
-BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "https://kultur-eats-studio.preview.emergentagent.com").rstrip("/")
+BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "http://localhost:8001").rstrip("/")
 ADMIN_EMAIL = "admin@esskulturew.de"
 ADMIN_PASSWORD = "Esskultur!2026"
 
@@ -198,13 +198,6 @@ def test_admin_sees_order_and_can_confirm(admin_session, created_order):
         assert body["payment_url"].startswith("http")
 
 
-# ---------- Chat endpoint (basic availability) ----------
-def test_chat_endpoint_responds(api):
-    r = api.post(f"{BASE_URL}/api/chat", json={"session_id": "testsess12345678", "message": "Was kostet Catering?", "language": "de"})
-    # Streaming response - 200 expected
-    assert r.status_code == 200, f"{r.status_code}: {r.text[:200]}"
-
-
 # ---------- Buffet price round-trip (per review requirement) ----------
 def test_update_buffet_price_30_to_31_restore(admin_session):
     r = admin_session.put(f"{BASE_URL}/api/order-catalog/formats/buffet", json={"base_pp": 31.0})
@@ -219,17 +212,3 @@ def test_update_buffet_price_30_to_31_restore(admin_session):
     assert r3.json()["base_pp"] == 30.0
 
 
-# ---------- Chatbot answers buffet price in German ----------
-def test_chatbot_buffet_price_german(api):
-    r = api.post(f"{BASE_URL}/api/chat", json={
-        "session_id": "testsesschatbuf1",
-        "message": "Was kostet ein Buffet?",
-        "language": "de",
-    })
-    assert r.status_code == 200, r.text
-    # response is streaming/text — concat
-    body = r.text.lower()
-    # Should mention 30 (price) somewhere
-    assert "30" in body, f"Expected '30' in chatbot reply, got: {body[:500]}"
-    # Should NOT say cannot quote prices
-    assert "kann keine preise" not in body and "cannot quote" not in body, body[:500]

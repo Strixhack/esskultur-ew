@@ -403,7 +403,7 @@ async def reply_to_quote(quote_id: str, payload: ReplyInput, user: dict = Depend
 
 # ---------- online orders + 30% deposit (Stripe) ----------
 
-stripe.api_key = os.environ.get("STRIPE_SECRET_KEY") or "sk_test_emergent"
+stripe.api_key = os.environ.get("STRIPE_SECRET_KEY", "")
 STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
 ORDER_STATUSES = ["requested", "confirmed", "deposit_pending", "paid", "in_prep", "done", "cancelled"]
 DEPOSIT_RATE = 0.30

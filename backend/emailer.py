@@ -9,8 +9,11 @@ from urllib.parse import urlparse
 
 logger = logging.getLogger(__name__)
 
-EMAIL_BASE_URL = "https://integrations.emergentagent.com"
-EMAIL_KEY = os.environ.get("EMERGENT_EMAIL_KEY")
+# Email relay: set EMAIL_PROVIDER_URL and EMAIL_API_KEY in .env to point at
+# your own Resend/SendGrid/etc. proxy. While EMAIL_ENABLED=false the sender
+# is never called, so this can be wired up later without code changes.
+EMAIL_BASE_URL = os.environ.get("EMAIL_PROVIDER_URL", "")
+EMAIL_KEY = os.environ.get("EMAIL_API_KEY")
 EMAIL_FROM_NAME = os.environ.get("EMAIL_FROM_NAME", "Esskultur EW")
 EMAIL_REPLY_TO = os.environ.get("EMAIL_REPLY_TO")
 OWNER_EMAIL = os.environ.get("OWNER_EMAIL")
