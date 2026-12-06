@@ -52,7 +52,9 @@ ACCESS_TOKEN_HOURS = 12
 MAX_ATTEMPTS = 5
 LOCK_MINUTES = 15
 
-# Rate limiting: simple in-process store {key: (count, window_start)}
+# Rate limiting: simple in-process store {key: (count, window_start)}.
+# Resets on restart and does not work across multiple workers — replace with
+# Redis if the app ever runs with more than one uvicorn process.
 _RATE_STORE: dict = {}
 RATE_LIMIT_WINDOW = 60   # seconds
 RATE_LIMIT_MAX = 10      # requests per window per IP
@@ -84,7 +86,9 @@ def _get_allowed_origins() -> list:
     origins = [o.strip().rstrip("/") for o in raw.split(",") if o.strip() and o.strip() != "*"]
     if frontend:
         origins.append(frontend.rstrip("/"))
-    return list(set(origins)) or []
+    result = list(set(origins))
+    _ALLOWED_ORIGINS.extend(result)
+    return _ALLOWED_ORIGINS
 
 
 class QuoteRequestCreate(BaseModel):
@@ -178,6 +182,7 @@ async def seed_admin():
             "created_at": datetime.now(timezone.utc).isoformat(),
         })
     elif not verify_password(admin_password, existing["password_hash"]):
+        logger.warning("ADMIN_PASSWORD in .env differs from stored hash — updating stored password.")
         await db.users.update_one(
             {"email": admin_email},
             {"$set": {"password_hash": hash_password(admin_password)}},
@@ -281,26 +286,20 @@ class ReplyInput(BaseModel):
 # Static-path routes MUST come before /{quote_id} to avoid being shadowed
 @api_router.get("/quotes/stats")
 async def quote_stats(user: dict = Depends(get_current_user)):
-    quotes = await db.quote_requests.find(
-        {}, {"_id": 0, "status": 1, "service": 1, "created_at": 1}
-    ).to_list(1000)
-    week_ago = datetime.now(timezone.utc) - timedelta(days=7)
-    by_service: dict = {}
-    for q in quotes:
-        by_service[q["service"]] = by_service.get(q["service"], 0) + 1
-    return {
-        "total": len(quotes),
-        "new": sum(1 for q in quotes if q.get("status") == "new"),
-        "this_week": sum(
-            1 for q in quotes if datetime.fromisoformat(q["created_at"]) >= week_ago
-        ),
-        "by_service": by_service,
-    }
+    week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+    total = await db.quote_requests.count_documents({})
+    new_count = await db.quote_requests.count_documents({"status": "new"})
+    this_week = await db.quote_requests.count_documents({"created_at": {"$gte": week_ago}})
+    by_service_docs = await db.quote_requests.aggregate([
+        {"$group": {"_id": "$service", "count": {"$sum": 1}}}
+    ]).to_list(None)
+    by_service = {doc["_id"]: doc["count"] for doc in by_service_docs if doc["_id"]}
+    return {"total": total, "new": new_count, "this_week": this_week, "by_service": by_service}
 
 
 @api_router.get("/quotes/export.csv")
 async def export_quotes(user: dict = Depends(get_current_user)):
-    rows = await db.quote_requests.find({}, {"_id": 0, "notes": 0}).sort("created_at", -1).to_list(500)
+    rows = await db.quote_requests.find({}, {"_id": 0, "notes": 0}).sort("created_at", -1).to_list(None)
     buf = io.StringIO()
     writer = csv.writer(buf)
     writer.writerow([
@@ -338,7 +337,7 @@ async def bulk_quotes(payload: BulkInput, user: dict = Depends(get_current_user)
 
 @api_router.get("/quotes", response_model=List[QuoteRequest])
 async def list_quotes(user: dict = Depends(get_current_user)):
-    return await db.quote_requests.find({}, {"_id": 0}).sort("created_at", -1).to_list(500)
+    return await db.quote_requests.find({}, {"_id": 0}).sort("created_at", -1).to_list(None)
 
 
 @api_router.patch("/quotes/{quote_id}", response_model=QuoteRequest)
@@ -534,7 +533,7 @@ async def create_order(payload: OrderCreate, request: Request):
 
 @api_router.get("/orders")
 async def list_orders(user: dict = Depends(get_current_user)):
-    return await db.orders.find({}, {"_id": 0}).sort("created_at", -1).to_list(500)
+    return await db.orders.find({}, {"_id": 0}).sort("created_at", -1).to_list(None)
 
 
 def _create_deposit_session(order_id: str, deposit: float, origin: str):

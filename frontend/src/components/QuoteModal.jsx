@@ -3,8 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X, ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useLanguage, useQuote } from "@/context/AppContext";
 import { Logo } from "@/components/Logo";
-
-const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+import { API } from "@/context/AuthContext";
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 const initialData = {
