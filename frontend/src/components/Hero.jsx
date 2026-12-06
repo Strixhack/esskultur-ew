@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useLanguage, useQuote } from "@/context/AppContext";
 import { MaskedLine } from "@/components/Reveal";
@@ -8,14 +8,15 @@ import { images } from "@/i18n/content";
 const Hero = () => {
   const { t } = useLanguage();
   const { openQuote } = useQuote();
+  const reduced = useReducedMotion();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
   });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.2]);
-  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const bgY = useTransform(scrollYProgress, [0, 1], reduced ? ["0%", "0%"] : ["0%", "22%"]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], reduced ? [1, 1] : [1.05, 1.2]);
+  const fade = useTransform(scrollYProgress, [0, 0.7], reduced ? [1, 1] : [1, 0]);
 
   return (
     <section id="top" ref={ref} className="relative flex h-[100svh] min-h-[600px] flex-col overflow-hidden">

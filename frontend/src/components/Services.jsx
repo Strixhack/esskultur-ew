@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal, SectionTag } from "@/components/Reveal";
 import { images } from "@/i18n/content";
@@ -13,7 +13,6 @@ const SERVICE_PATHS = {
 
 const Services = () => {
   const { t } = useLanguage();
-  const navigate = useNavigate();
 
   return (
     <section id="services" data-testid="services-section" className="px-4 py-20 sm:px-8 sm:py-32 lg:px-16">
@@ -27,9 +26,9 @@ const Services = () => {
       <div className="mt-14">
         {t.services.items.map((item, i) => (
           <Reveal key={item.key} delay={0.06 * i}>
-            <button
+            <Link
+              to={SERVICE_PATHS[item.key]}
               data-testid={`service-row-${item.key}`}
-              onClick={() => navigate(SERVICE_PATHS[item.key])}
               className="group relative flex w-full items-center gap-5 border-t border-white/10 py-8 text-left transition-colors last:border-b hover:bg-white/[0.03] sm:gap-10 sm:py-10"
             >
               <span className="font-mono text-xs tracking-[0.2em] text-chili">
@@ -56,7 +55,7 @@ const Services = () => {
                 className="shrink-0 text-zinc-600 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-chili"
               />
               <span className="absolute inset-x-0 top-0 block h-px w-0 bg-chili transition-all duration-700 group-hover:w-full" aria-hidden="true" />
-            </button>
+            </Link>
           </Reveal>
         ))}
       </div>
