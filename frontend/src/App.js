@@ -18,7 +18,6 @@ import AdminDashboard from "@/pages/AdminDashboard";
 import OrderPage from "@/pages/OrderPage";
 import PaymentResultPage from "@/pages/PaymentResultPage";
 import QuoteModal from "@/components/QuoteModal";
-import ChatWidget from "@/components/ChatWidget";
 import CookieBanner from "@/components/CookieBanner";
 import ThemeLayer from "@/components/ThemeLayer";
 import { ThemeProvider } from "@/context/ThemeContext";
@@ -82,7 +81,6 @@ function App() {
               </Routes>
               <QuoteModal />
               <MobileQuoteFab />
-              <ChatWidget />
               <CookieBanner />
               <ThemeLayer />
             </BrowserRouter>

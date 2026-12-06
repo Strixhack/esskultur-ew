@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useTheme } from "@/context/ThemeContext";
+import SantaFly from "@/components/SantaFly";
 
 // SVG paths for each theme's particles
 const THEME_PARTICLES = {
@@ -153,5 +154,10 @@ export default function ThemeLayer() {
 
   if (theme === "none") return null;
 
-  return <div ref={layerRef} id="festival-layer" aria-hidden="true" />;
+  return (
+    <>
+      {theme === "christmas" && <SantaFly />}
+      <div ref={layerRef} id="festival-layer" aria-hidden="true" />
+    </>
+  );
 }

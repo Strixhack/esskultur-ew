@@ -3,7 +3,6 @@ import axios from "axios";
 import { Link, Navigate } from "react-router-dom";
 import { Download, LogOut, RefreshCw, Search, Trash2 } from "lucide-react";
 import { Logo } from "@/components/Logo";
-import AdminChats from "@/pages/AdminChats";
 import AdminOrders from "@/pages/AdminOrders";
 import AdminCatalog from "@/pages/AdminCatalog";
 import AdminStats from "@/pages/AdminStats";
@@ -172,15 +171,6 @@ const AdminDashboard = () => {
           }`}
         >
           Anfragen
-        </button>
-        <button
-          data-testid="admin-tab-chats"
-          onClick={() => setView("chats")}
-          className={`rounded-full border px-5 py-2.5 font-mono text-xs uppercase tracking-[0.15em] transition-colors ${
-            view === "chats" ? "border-chili bg-chili/10 text-chili" : "border-white/15 text-zinc-400 hover:border-white/40"
-          }`}
-        >
-          Chats
         </button>
         <button
           data-testid="admin-tab-orders"
@@ -365,7 +355,6 @@ const AdminDashboard = () => {
         </>
       )}
 
-      {view === "chats" && <AdminChats />}
       {view === "orders" && <AdminOrders />}
       {view === "catalog" && <AdminCatalog />}
 

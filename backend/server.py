@@ -29,7 +29,6 @@ import json
 import csv
 import io
 from fastapi.responses import StreamingResponse
-from emergentintegrations.llm.chat import LlmChat, UserMessage, TextDelta, StreamDone
 
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
@@ -262,94 +261,6 @@ async def create_quote(payload: QuoteRequestCreate, request: Request):
     return quote
 
 
-# ---------- AI assistant ----------
-
-CHAT_SYSTEM_PROMPT = """You are the friendly website assistant of Esskultur EW, a vegan catering company from Berlin.
-Facts you know (never invent beyond these):
-- What we do: 100% plant-based catering for companies, universities and events — finger food (from 20 EUR p.p.), buffet (from 30 EUR p.p.), set menu with 3 to 7 courses (from 89 EUR p.p.), live burger station (from 14 EUR p.p.), office lunch and breakfast (from 18 EUR p.p.). All prices net guide prices — a fixed quote always follows personally within 24 hours.
-- Scale and minimums: set menu from 12 guests, buffet and finger food from 20, burger station from 50 and up to 400 guests per shift. Minimum order value 300 EUR net. Lead time 5 days, shorter on request.
-- We cater corporate, university and event formats only — no private parties, no weddings.
-- Included: delivery within Berlin, thermal boxes, serving platters, serving cutlery, pickup of equipment. Bookable extras: service staff, tableware, drinks.
-- Delivery area: Berlin at no surcharge, Brandenburg up to 60 km. Kitchen in Neukölln, second site in Prenzlauer Berg.
-- Guarantees: fixed quote within 24 hours or 10% off; free tasting for two from 50 guests — if the tasting disappoints, the booking is cancelled at no cost; the per-person price in the quote is the price on the invoice.
-- About: team around Erk Warzel, trained chef (hotel trade, 2010) and certified event manager (2019), Esskultur EW GmbH since 2023. Day to day the team runs the two VEG'D burger restaurants in Neukölln and Prenzlauer Berg. Plant-based, without dogma.
-- Pop-up fine dining: PLNT & SIP — 5 to 7 courses with drink pairing at changing locations in Berlin and Dresden, bookable from 12 guests, public editions at plntandsip.de.
-- Ordering on this site: the /bestellen configurator gives a quick rough price and sends an order request; for large or custom events the quote form (Angebot anfragen button). Payment by invoice with 14-day terms; 30% deposit for events with advance costs.
-- Contact: info@esskulturew.de, phone and WhatsApp 0155 6339 2191 (Mon-Fri 9-18), Instagram @esskultur_berlin, Richardstrasse 108, 12043 Berlin.
-Rules: reply in the same language the user writes in (German or English). Be warm, concise (2-4 sentences), Berlin-casual but professional. Plain text only — never use markdown, asterisks or formatting symbols. You may state the "from" prices per person listed above, but always make clear that the fixed quote comes personally within 24 hours. If asked about things you don't know (exact dates, current availability, individual dishes), say the team will answer via the quote form, email or phone. Never invent prices, dates or dishes."""
-
-
-_UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
-
-
-class ChatInput(BaseModel):
-    session_id: str = Field(min_length=8, max_length=64)
-    message: str = Field(min_length=1, max_length=1000)
-    language: str = "de"
-
-
-_chat_sessions: dict = {}
-
-
-def _get_chat(session_id: str) -> LlmChat:
-    if len(_chat_sessions) > 500:
-        _chat_sessions.clear()
-    if session_id not in _chat_sessions:
-        _chat_sessions[session_id] = LlmChat(
-            api_key=os.environ["EMERGENT_LLM_KEY"],
-            session_id=session_id,
-            system_message=CHAT_SYSTEM_PROMPT,
-        ).with_model("openai", "gpt-5.4-mini")
-    return _chat_sessions[session_id]
-
-
-@api_router.post("/chat")
-async def chat_endpoint(payload: ChatInput, request: Request):
-    if payload.language not in ("de", "en"):
-        raise HTTPException(status_code=422, detail="Invalid language")
-    if not _UUID_RE.match(payload.session_id):
-        raise HTTPException(status_code=422, detail="Invalid session_id format")
-    _check_rate_limit(f"chat:{request.client.host if request.client else 'unknown'}")
-    user_count = await db.chat_messages.count_documents(
-        {"session_id": payload.session_id, "role": "user"}
-    )
-    if user_count >= 30:
-        raise HTTPException(status_code=429, detail="Message limit reached for this session")
-
-    chat = _get_chat(payload.session_id)
-    await db.chat_messages.insert_one({
-        "session_id": payload.session_id,
-        "role": "user",
-        "text": payload.message,
-        "created_at": datetime.now(timezone.utc).isoformat(),
-    })
-
-    async def event_stream():
-        parts: List[str] = []
-        try:
-            async for ev in chat.stream_message(UserMessage(text=payload.message)):
-                if isinstance(ev, TextDelta):
-                    parts.append(ev.content)
-                    yield f"data: {json.dumps({'t': ev.content})}\n\n"
-                elif isinstance(ev, StreamDone):
-                    break
-            await db.chat_messages.insert_one({
-                "session_id": payload.session_id,
-                "role": "assistant",
-                "text": "".join(parts),
-                "created_at": datetime.now(timezone.utc).isoformat(),
-            })
-            yield f"data: {json.dumps({'done': True})}\n\n"
-        except Exception as e:
-            logger.error(f"Chat error for session {payload.session_id}: {e}")
-            yield f"data: {json.dumps({'error': 'assistant_unavailable'})}\n\n"
-
-    return StreamingResponse(
-        event_stream(),
-        media_type="text/event-stream",
-        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
-    )
-
 
 # ---------- admin endpoints ----------
 
@@ -452,39 +363,6 @@ async def delete_quote(quote_id: str, user: dict = Depends(get_current_user)):
         raise HTTPException(status_code=404, detail="Quote not found")
     return None
 
-
-@api_router.get("/chat-sessions")
-async def list_chat_sessions(user: dict = Depends(get_current_user)):
-    pipeline = [
-        {"$sort": {"created_at": -1}},
-        {"$group": {
-            "_id": "$session_id",
-            "message_count": {"$sum": 1},
-            "last_message": {"$first": "$text"},
-            "last_role": {"$first": "$role"},
-            "last_at": {"$first": "$created_at"},
-        }},
-        {"$sort": {"last_at": -1}},
-        {"$limit": 100},
-    ]
-    docs = await db.chat_messages.aggregate(pipeline).to_list(100)
-    return [
-        {
-            "session_id": d["_id"],
-            "message_count": d["message_count"],
-            "last_message": d["last_message"],
-            "last_role": d["last_role"],
-            "last_at": d["last_at"],
-        }
-        for d in docs
-    ]
-
-
-@api_router.get("/chat-sessions/{session_id}")
-async def get_chat_session(session_id: str, user: dict = Depends(get_current_user)):
-    return await db.chat_messages.find(
-        {"session_id": session_id}, {"_id": 0, "session_id": 0}
-    ).sort("created_at", 1).to_list(200)
 
 
 @api_router.post("/quotes/{quote_id}/notes", status_code=201)

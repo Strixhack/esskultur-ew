@@ -3,6 +3,18 @@
     background: #0e0e10;
 }
 
+/* ─── Santa Fly ──────────────────────────────────────────── */
+@keyframes santaFly {
+  /* visible crossing: 0% → 30% of cycle (~14s) */
+  0%    { transform: translateX(110vw) translateY(0vh);    opacity: 1; }
+  12%   { transform: translateX(50vw)  translateY(-3vh);   opacity: 1; }
+  28%   { transform: translateX(-115vw) translateY(0vh);   opacity: 1; }
+  28.1% { opacity: 0; transform: translateX(110vw) translateY(0vh); }
+  /* hidden wait: 28.1% → 99.9% */
+  99.9% { opacity: 0; transform: translateX(110vw) translateY(0vh); }
+  100%  { opacity: 1; transform: translateX(110vw) translateY(0vh); }
+}
+
 /* ─── Festival Particle Layer ─────────────────────────────── */
 #festival-layer {
   pointer-events: none;
